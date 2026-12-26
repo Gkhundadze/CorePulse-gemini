@@ -1,130 +1,129 @@
-# CorePulse — 3D Real-Time Windows System & Traffic Visualizer
+# CorePulse
 
-**CorePulse** არის Native Windows დესკტოპ აპლიკაცია (**C# .NET 8 + WPF + WebView2 + Three.js WebGL2 + UnrealBloom**), შექმნილი რეალურ დროში კომპიუტერისა და ქსელური ტრაფიკის ვიზუალური მონიტორინგისთვის — როგორც მეორე, ისე მთავარ მონიტორზე.
-
----
-
-## მთავარი შესაძლებლობები / Features
-
-- **3 ინტუიტიური 3D ხედი + დეტალური ანალიტიკა:**
-  - **`🔗 ერთიანი ხედი (Unified Bridge)`** — მარცხნივ შენი რეალისტური 3D კომპიუტერი, ცენტრში აქტიური აპლიკაციები, მარჯვნივ კი 2K NASA 3D დედამიწა ცოცხალი ქვეყნის რკალებით.
-  - **`🖥️ კომპიუტერი (3D PC Rig)`** — გამჭვირვალე შუშის 3D კომპიუტერი PBR ანარეკლებით, მბრუნავი RTX GPU ქულერებით, AIO წყლის გაგრილებით, 4 მნათობი RAM სტიკით, მოხრილი live ეკრანით და მცურავი აპლიკაციებით.
-  - **`🌍 დედამიწა (2K NASA GeoIP Globe)`** — რეალური NASA დღე/ღამის ტექსტურა ქალაქების ნათებით, 3D ღრუბლებით, 🇬🇪 თბილისის ბაზით და 3D პაკეტების რკალებით ყველა დაკავშირებულ ქვეყანასთან.
-  - **`📊 ანალიტიკა`** — CPU-ს თითოეული ბირთვის ცოცხალი გრაფიკი, სესიის GB რეიტინგი აპების მიხედვით, პროტოკოლების დიაგრამა (`HTTPS`, `UDP`, `DNS`, `HTTP`), Ping/Jitter ისტორია და ჰარდვეარ სენსორები.
-- **3 განსხვავებული ვიზუალური თემა (განსხვავებული ფიგურებით და ანიმაციებით):**
-  - **`🌌 სტუდია`** — რეალისტური NASA დედამიწა, სტუდიური PBR კომპიუტერი, შუშის მედალიონები და პლაზმური კომეტები.
-  - **`🧬 ნეირონი`** — Aurora დედამიწა, მბრუნავი 3D DNA/სინაფსის სპირალები, ორგანული შუშის სფეროები და Double-Helix სპირალური ნაწილაკები.
-  - **`⚡ ჰოლოგრამა`** — ლაზერული ჰოლოგრამა-დედამიწა 3D ტრაფიკის კოშკებით, გიროსკოპული რგოლები, ექვსკუთხა პრიზმები და ციფრული პაკეტები.
-- **ღრმა Native Windows ტელემეტრია:**
-  - **Windows Kernel ETW (`TraceEvent`)** — 100% ზუსტი per-app სიჩქარე (`⚡ ზუსტი ETW` Admin რეჟიმში).
-  - **LibreHardwareMonitor + NVIDIA GPU** — CPU/GPU/SSD ტემპერატურა, სიხშირე (`GHz`), ვატები (`W`), VRAM, ლეპტოპის ბატარეა/კვება.
-  - **Live Ping & Jitter**, **GeoIP დროშები/ქალაქები**, **უსაფრთხოების ინდექსი**, ფაილის საქაღალდის გახსნა, პროცესის გათიშვა, System Tray, ავტო-ჩართვა და მონიტორის დამახსოვრება.
-  - **ქართული (`ქარ`) & ინგლისური (`ENG`)** ინტერფეისი + **`LIVE` / `DEMO`** რეჟიმები.
+**CorePulse** is a native Windows desktop real-time system, hardware, and network traffic visualizer built with **C# .NET 8 (WPF + WebView2)** and **Three.js (WebGL2 + UnrealBloom)** — designed as an interactive telemetry command center for primary or secondary monitors.
 
 ---
 
-## 1. მზა პორტატული ვერსიის გაშვება (Ready-to-Run Portable Build)
+## Features
 
-### ვარიანტი A — სრული Standalone Portable (რეკომენდებული, `.NET`-ის დაყენების გარეშე!)
-გადმოწერე **GitHub Releases → `v3.0.0`** გვერდიდან:
+- **Unified 3D Telemetry World & Interactive Views**
+  - **Unified View (`PC ↔ Apps ↔ Earth`)** — Photorealistic 3D workstation on the left, live active applications bridging the center, and a 2K NASA 3D Earth on the right with live traffic arcs landing on real destination countries.
+  - **3D PC Rig** — PBR brushed-aluminum and tempered-glass tower (`RoomEnvironment` reflections) with spinning RTX GPU fans reacting to live GPU utilization & temperature, AIO liquid cooling loop, 4 RAM DIMMs illuminating proportionally to memory load, pulsing NVMe SSD indicator, and a curved ultrawide monitor displaying live oscilloscope telemetry.
+  - **3D GeoIP Earth Globe** — Offline 2K NASA Blue Marble day/night shader with golden city lights, specular oceans, drifting 3D cloud layer, Rayleigh atmospheric glow, and animated great-circle packet arcs.
+  - **Deep Analytics Overlay** — Live per-core CPU heatmap, session GB bandwidth leaderboard per app, protocol breakdown donut (`HTTPS`, `UDP`, `DNS`, `HTTP`), live Ping/Jitter graph, and hardware thermal/power matrix.
+- **3 Switchable Visual & Animation Themes**
+  - **Studio Realism** — Photorealistic PBR rig, NASA day/night Earth, VisionOS-style glass medallions, and velvety laminar plasma comets along GLSL flowing-pulse conduits.
+  - **Bio-Neural** — Bioluminescent Aurora Earth, rotating 3D DNA/synapse helices, breathing glass orbs with orbiting satellites, and double-helix spiral particle streams.
+  - **Cyber Holo** — Laser-scanned holographic globe with 3D vertical traffic towers, counter-rotating gyroscope gimbal rings, rotating hex-prisms, and high-speed digital packet shards.
+- **Deep Native Windows Telemetry**
+  - **Windows Kernel ETW (`TraceEvent`)** — Exact per-process network bytes/sec when elevated (`⚡ Exact ETW`).
+  - **Hardware Sensors (`LibreHardwareMonitor` + `nvidia-smi`)** — CPU/GPU/SSD temperatures, clock speeds (GHz/MHz), package/GPU power (W), VRAM usage, and laptop battery/AC status.
+  - **Network Intelligence** — Live Ping, Jitter & Packet Loss (`1.1.1.1` / `8.8.8.8`), GeoIP country flags & cities (cached locally), security health score, and plain-language process/port descriptions (Georgian & English UI toggle).
+  - **Native Desktop Controls** — System Tray integration, 1-click monitor switcher with automatic position persistence, Start with Windows toggle, file location inspector, and process termination.
+
+---
+
+## Ready-to-Run Portable Build
+
+### Option A — Standalone Portable (Recommended, no `.NET` required)
+Download from **[GitHub Releases (`v3.0.0`)](https://github.com/Gkhundadze/CorePulse-gemini/releases/tag/v3.0.0)**:
 - **`CorePulse-v3.0.0-Standalone-Portable-win-x64.zip`**
 
-1. ამოაარქივე ნებისმიერ საქაღალდეში.
-2. ორჯერ დააკლიკე **`CorePulse.exe`**-ზე — დამატებითი ინსტალაცია არ სჭირდება (მუშაობს ნებისმიერ Windows 10/11 64-bit კომპიუტერზე).
+1. Extract the archive anywhere on your PC.
+2. Double-click **`CorePulse.exe`**. Works out of the box on any Windows 10/11 64-bit machine.
 
-### ვარიანტი B — მსუბუქი Portable პირდაპირ რეპოზიტორიაში
-რეპოზიტორიის `releases/` საქაღალდეში მოთავსებულია მზა პორტატული არქივი:
+### Option B — Lightweight Portable (Included in Repository)
 - [`releases/CorePulse-v3.0.0-Portable-win-x64.zip`](releases/CorePulse-v3.0.0-Portable-win-x64.zip)
 
-1. ამოაარქივე და გაუშვი **`CorePulse.exe`**. *(საჭიროებს [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)-ს, თუ `.NET 8 SDK` არ გიყენია.)*
+1. Extract and run **`CorePulse.exe`** *(requires [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0))*.
 
 ---
 
-## 2. დეველოპმენტ რეჟიმში გაშვება და აწყობა (Development Mode)
+## Development Setup
 
-### მოთხოვნები (Prerequisites)
-- **Windows 10 / 11 (64-bit)**
-- **.NET 8 SDK** — დასაყენებლად გაუშვი PowerShell-ში:
+### Prerequisites
+- **Windows 10 / 11 (x64)**
+- **.NET 8 SDK**:
   ```powershell
   winget install --id Microsoft.DotNet.SDK.8 --exact
   ```
-- **Microsoft Edge WebView2 Runtime** *(Windows 10/11-ში უკვე ჩაშენებულია)*
+- **Microsoft Edge WebView2 Runtime** *(pre-installed on Windows 10/11)*
 
-### რეპოზიტორიის გადმოწერა და გაშვება
+### Clone & Run in Dev Mode
 ```powershell
 git clone https://github.com/Gkhundadze/CorePulse-gemini.git
 cd CorePulse-gemini
 
-# პაკეტების აღდგენა
+# Restore NuGet dependencies
 dotnet restore
 
-# გაშვება დეველოპმენტ რეჟიმში (მეორე ან ბოლოს დამახსოვრებულ მონიტორზე)
+# Run in development mode (restores last used monitor)
 dotnet run
 
-# ან პირდაპირ მთავარ მონიტორზე გასაშვებად:
+# Or force launch on primary monitor
 dotnet run -- --monitor=primary
 ```
 
-> **რჩევა დეველოპერებისთვის:** `WebView2`-ში DevTools ჩართულია — აპლიკაციაში **`F12`** კლავიშით შეგიძლია გახსნა Console/Inspector, ხოლო `wwwroot/`-ში CSS/JS ცვლილებების შემდეგ `dotnet run` ავტომატურად აახლებს ფაილებს.
+> **Tip:** WebView2 DevTools are enabled — press **`F12`** inside the running app to inspect logs, shaders, or DOM styles.
 
-### Release და Portable ბილდის აწყობა
+### Build & Publish Portable Releases
 ```powershell
-# სტანდარტული Release ბილდი
+# Standard Release build
 dotnet build -c Release
 
-# მსუბუქი Portable ბილდი (.NET 8 Runtime-ით სისტემაზე)
+# Lightweight portable publish (requires .NET 8 Desktop Runtime on target PC)
 dotnet publish -c Release -r win-x64 --self-contained false -o dist/CorePulse-Portable
 
-# სრული Standalone Portable ბილდი (მუშაობს .NET-ის გარეშეც)
+# Self-contained standalone portable publish (zero prerequisites on target Windows PC)
 dotnet publish -c Release -r win-x64 --self-contained true -o dist/CorePulse-Standalone
 ```
 
 ---
 
-## ცხელი კლავიშები და კონტროლი
+## Shortcuts & Controls
 
-| კლავიში / ღილაკი | მოქმედება |
+| Shortcut / Control | Action |
 | :--- | :--- |
-| **`H`** | Zen Mode (გვერდითი პანელების დამალვა სუფთა 3D ეკრანისთვის) |
-| **`F11`** | სრულეკრანიანი რეჟიმი |
-| **`Esc`** | ინსპექტორის ან ანალიტიკის ფანჯრის დახურვა |
-| **`🖥️ 1/2`** | მონიტორებს შორის 1-კლიკიანი გადართვა (ავტომატურად იმახსოვრებს) |
-| **`⚡ ზუსტი ETW`** | გადატვირთვა Admin უფლებით ზუსტი Kernel ETW და სრული CPU ტემპერატურებისთვის |
-| **`🌌 / 🧬 / ⚡`** | 3 განსხვავებული 3D თემის და ნაწილაკების ანიმაციის გადართვა |
-| **`LIVE / DEMO`** | რეალურ Windows მონაცემებსა და სადემონსტრაციო რეჟიმს შორის გადართვა |
+| **`H`** | Toggle Zen Mode (hide side HUD panels for a clean 3D display) |
+| **`F11`** | Toggle Fullscreen |
+| **`Esc`** | Close Inspector or Analytics overlay |
+| **`🖥️ 1/2`** | Switch active monitor (persisted automatically across restarts) |
+| **`⚡ Exact ETW`** | Relaunch elevated to unlock kernel per-app ETW bytes & full CPU thermals |
+| **`🌌 / 🧬 / ⚡`** | Switch between Studio Realism, Bio-Neural, and Cyber Holo themes |
+| **`LIVE / DEMO`** | Toggle between live Windows telemetry and built-in multi-country simulation |
 
 ---
 
-## პროექტის სტრუქტურა
+## Project Structure
 
 ```text
 CorePulse-gemini/
 ├── CorePulse.csproj              # .NET 8 WPF + WebView2 + LibreHardwareMonitor + TraceEvent
-├── App.xaml / App.xaml.cs        # აპლიკაციის გაშვება და error.log ჰენდლერი
-├── MainWindow.xaml(.cs)          # Native ფანჯარა, System Tray, მონიტორის დამახსოვრება, IPC
+├── App.xaml / App.xaml.cs        # Application bootstrap & crash logging
+├── MainWindow.xaml(.cs)          # Frameless native host, System Tray, monitor persistence, IPC bridge
 ├── Telemetry/
-│   ├── TelemetryEngine.cs        # მთავარი 1Hz ტელემეტრიის ორკესტრატორი
-│   ├── EtwNetworkCollector.cs    # Windows Kernel ETW (ზუსტი per-PID ბაიტები)
-│   ├── HardwareSensorService.cs  # CPU/GPU/SSD ტემპერატურა, GHz, Watts, nvidia-smi
-│   ├── PingMonitorService.cs     # Live Ping, Jitter და Packet Loss
-│   ├── GeoIpService.cs           # IPv4/IPv6 + ქვეყნები, დროშები, კოორდინატები (ქეშირებით)
-│   ├── NativeWin32.cs            # iphlpapi TCP/UDP სოკეტები, Process IO, RAM, Battery
-│   ├── KnowledgeBase.cs          # 150+ აპისა და პორტის ქართული/ინგლისური ახსნა
-│   └── DemoSimulator.cs          # სადემონსტრაციო სიმულაციის ძრავა
+│   ├── TelemetryEngine.cs        # 1Hz telemetry orchestrator & session aggregator
+│   ├── EtwNetworkCollector.cs    # Windows Kernel ETW per-PID byte/packet accounting
+│   ├── HardwareSensorService.cs  # LibreHardwareMonitor + nvidia-smi sensor collector
+│   ├── PingMonitorService.cs     # Async Ping, Jitter & packet loss monitor
+│   ├── GeoIpService.cs           # IPv4/IPv6 classification + cached GeoIP enrichment
+│   ├── NativeWin32.cs            # P/Invoke iphlpapi sockets, process IO, RAM & battery
+│   ├── KnowledgeBase.cs          # 150+ process & port descriptions (EN / KA)
+│   └── DemoSimulator.cs          # Realistic multi-region simulation engine
 ├── wwwroot/
-│   ├── index.html & css/         # Obsidian Glass HUD + 3 თემის პალიტრა
-│   ├── textures/                 # ოფლაინ 2K NASA დედამიწის ტექსტურები (Day/Night/Spec/Clouds)
-│   ├── vendor/three/             # ოფლაინ Three.js + UnrealBloom + RoomEnvironment
+│   ├── index.html & css/         # Obsidian glass HUD & 3-theme CSS variables
+│   ├── textures/                 # Offline 2K NASA Earth textures (day, night, normal, specular, clouds)
+│   ├── vendor/three/             # Bundled offline Three.js, UnrealBloomPass & RoomEnvironment
 │   └── js/
-│       ├── scene-3d.js           # Unified 3D სცენა, GLSL მილები და 14-სეგმენტიანი ნაწილაკები
-│       ├── pc-builder.js         # PBR 3D კომპიუტერი + თემის 3D ფენები
-│       ├── earth-builder.js      # 2K NASA 3D დედამიწა, ღრუბლები და 3D რკალები
-│       ├── themes.js             # 3 თემის კონფიგურაცია (Studio / Neural / Holo)
-│       ├── icons-sprites.js      # მაღალი ხარისხის ფიგურები და 3D მონიტორის live ეკრანი
-│       ├── charts.js             # Sparklines & Protocol Donut
-│       ├── i18n.js               # ქართული & ინგლისური თარგმანები
-│       └── app.js                # WebView2 IPC ბრიჯი, ინსპექტორი და ანალიტიკა
+│       ├── scene-3d.js           # Unified 3D scene, GLSL flowing conduits & particle engine
+│       ├── pc-builder.js         # PBR 3D workstation rig & theme geometry layers
+│       ├── earth-builder.js      # 2K NASA Earth shader, clouds & 3D great-circle arcs
+│       ├── themes.js             # Studio / Bio-Neural / Cyber Holo theme definitions
+│       ├── icons-sprites.js      # Procedural illustrated sprites & live 3D monitor canvas
+│       ├── charts.js             # Sparklines & protocol breakdown donut
+│       ├── i18n.js               # English & Georgian UI localization
+│       └── app.js                # WebView2 IPC client, inspector & analytics controller
 ├── releases/
-│   └── CorePulse-v3.0.0-Portable-win-x64.zip  # მზა პორტატული ვერსია
-└── Start-CorePulse.bat           # სწრაფი გამშვები სკრიპტი
+│   └── CorePulse-v3.0.0-Portable-win-x64.zip
+└── Start-CorePulse.bat
 ```
