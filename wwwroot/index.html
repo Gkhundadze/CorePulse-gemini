@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CorePulse — 3D System &amp; Traffic Visualizer</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Full-Viewport Three.js WebGL2 + UnrealBloom 3D Stage -->
+  <div id="stage3d" aria-label="3D Real-time Computer and Global Traffic Visualizer"></div>
+
+  <!-- Floating Hover Tooltip -->
+  <div id="canvasTooltip" class="canvas-tooltip hidden" role="tooltip"></div>
+
+  <!-- Toast feedback notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Frameless Native Windows Top HUD + Window Controls -->
+  <header class="hud-top" id="topBar">
+    <div class="brand-cluster drag-handle">
+      <div class="brand-emblem">
+        <span class="emblem-ring"></span>
+        <span class="emblem-core"></span>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">COREPULSE</span>
+        <span id="liveBadge" class="live-pill live">
+          <span class="pulse-dot"></span>
+          <span id="liveBadgeText">LIVE WINDOWS</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 4-View Seamless Mode Switcher (Unified Bridge / 3D PC / 3D Earth / Analytics) -->
+    <div class="segmented view-switcher" id="viewGroup">
+      <button class="seg-btn active" data-view="unified">🔗 <span data-i18n="viewUnified">ერთიანი ხედი</span></button>
+      <button class="seg-btn" data-view="pc">🖥️ <span data-i18n="viewPc">კომპიუტერი</span></button>
+      <button class="seg-btn" data-view="globe">🌍 <span data-i18n="viewGlobe">დედამიწა</span></button>
+      <button class="seg-btn" data-view="analytics">📊 <span data-i18n="viewAnalytics">ანალიტიკა</span></button>
+    </div>
+
+    <!-- 3-Theme Visual & Animation Switcher -->
+    <div class="segmented theme-switcher" id="themeGroup" title="Visual Theme &amp; Animation Style">
+      <button class="seg-btn active" data-theme="studio">🌌 <span data-i18n="themeStudio">სტუდია</span></button>
+      <button class="seg-btn" data-theme="neural">🧬 <span data-i18n="themeNeural">ნეირონი</span></button>
+      <button class="seg-btn" data-theme="holo">⚡ <span data-i18n="themeHolo">ჰოლოგრამა</span></button>
+    </div>
+
+    <!-- Beginner Plain-Language Live Summary Ticker (also draggable) -->
+    <div class="status-ticker drag-handle" id="statusTicker">
+      <span class="ticker-dot" id="tickerDot"></span>
+      <span class="ticker-text" id="tickerText">სისტემასთან დაკავშირება...</span>
+    </div>
+
+    <!-- Controls & Native Window Chrome -->
+    <div class="hud-controls">
+      <div class="segmented" id="filterGroup">
+        <button class="seg-btn active" data-filter="all" data-i18n="filterAll">ყველა</button>
+        <button class="seg-btn" data-filter="network" data-i18n="filterNet">ქსელი</button>
+        <button class="seg-btn" data-filter="system" data-i18n="filterSys">სისტემა</button>
+        <button class="seg-btn" data-filter="security" data-i18n="filterSec">უსაფრთხოება</button>
+      </div>
+
+      <button class="admin-pill hidden" id="btnAdmin" data-i18n="unlockAdmin">⚡ ზუსტი ETW</button>
+
+      <div class="segmented" id="modeGroup">
+        <button class="seg-btn active" data-mode="live" id="btnModeLive">LIVE</button>
+        <button class="seg-btn" data-mode="demo" id="btnModeDemo">DEMO</button>
+      </div>
+
+      <button class="icon-pill" id="btnMonitor" title="Switch Monitor">🖥️ 2</button>
+      <button class="icon-pill" id="btnLang" title="ქართული / English">ქარ</button>
+      <button class="icon-pill" id="btnZen" title="Zen Mode (H)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+        </svg>
+      </button>
+
+      <div class="win-btns">
+        <button class="win-btn" id="btnMin" title="Minimize">—</button>
+        <button class="win-btn" id="btnMax" title="Fullscreen / Maximize">□</button>
+        <button class="win-btn" id="btnTray" title="Hide to System Tray">⌄</button>
+        <button class="win-btn close" id="btnClose" title="Exit CorePulse">×</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Floating Glass Dock: Deep Network, Ping, CPU, RAM, GPU, Disk & Battery -->
+  <aside class="hud-dock hud-left" id="leftDock">
+    <!-- Network & Ping Card -->
+    <section class="glass-card net-card">
+      <div class="card-head">
+        <span class="card-title" data-i18n="cardNetwork">ქსელი და პინგი</span>
+        <span class="card-badge" id="nicNameBadge">WiFi</span>
+      </div>
+
+      <div class="net-speeds">
+        <div class="speed-col inbound">
+          <span class="speed-label"><span class="arrow">↓</span> <span data-i18n="inbound">შემომავალი</span></span>
+          <span class="speed-val mono" id="valRxSpeed">0 KB/s</span>
+          <span class="speed-sub mono" id="valRxPkts">0 pkt/s</span>
+        </div>
+        <div class="speed-divider"></div>
+        <div class="speed-col outbound">
+          <span class="speed-label"><span class="arrow">↑</span> <span data-i18n="outbound">გამავალი</span></span>
+          <span class="speed-val mono" id="valTxSpeed">0 KB/s</span>
+          <span class="speed-sub mono" id="valTxPkts">0 pkt/s</span>
+        </div>
+      </div>
+
+      <canvas id="netSparkline" class="spark-canvas" height="58"></canvas>
+
+      <div class="ping-strip">
+        <div class="ping-left">
+          <span class="ping-dot" id="pingDot"></span>
+          <span class="mono ping-ms" id="valPingMs">— ms</span>
+          <span class="ping-jit mono" id="valPingJitter">±0ms</span>
+        </div>
+        <span class="ping-badge" id="valPingQuality">—</span>
+      </div>
+
+      <div class="net-footer">
+        <span data-i18n="sessionTotal">ამ სესიაში</span>
+        <strong class="mono" id="valSessionTotal">↓ 0 MB · ↑ 0 MB</strong>
+      </div>
+    </section>
+
+    <!-- CPU Card (with Temp, Clock GHz, Power W & Live Core Mini-Bars!) -->
+    <section class="glass-card metric-card" data-inspect="pc">
+      <div class="card-head">
+        <span class="card-title"><span class="dot dot-cpu"></span> <span data-i18n="cardCpu">პროცესორი (CPU)</span></span>
+        <span class="metric-big mono" id="valCpuPct">0%</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill cpu-fill" id="barCpu"></div></div>
+      <div class="core-mini-bars" id="coreMiniBars"></div>
+      <div class="card-meta">
+        <span id="valCpuExtra" class="mono truncate">—</span>
+        <span class="status-tag" id="tagCpuState">მშვიდი</span>
+      </div>
+    </section>
+
+    <!-- RAM Card -->
+    <section class="glass-card metric-card" data-inspect="pc">
+      <div class="card-head">
+        <span class="card-title"><span class="dot dot-ram"></span> <span data-i18n="cardRam">ოპერატიული (RAM)</span></span>
+        <span class="metric-big mono" id="valRamPct">0%</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill ram-fill" id="barRam"></div></div>
+      <div class="card-meta">
+        <span class="mono" id="valRamDetail">0 / 0 GB</span>
+        <span class="mono" id="valProcCount">0 proc</span>
+      </div>
+    </section>
+
+    <!-- GPU Card -->
+    <section class="glass-card metric-card" id="gpuCard" data-inspect="pc">
+      <div class="card-head">
+        <span class="card-title"><span class="dot dot-gpu"></span> <span data-i18n="cardGpu">ვიდეო ბარათი (GPU)</span></span>
+        <span class="metric-big mono" id="valGpuPct">—</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill gpu-fill" id="barGpu"></div></div>
+      <div class="card-meta">
+        <span id="valGpuName" class="truncate">—</span>
+        <span class="mono gpu-temp" id="valGpuTemp">—</span>
+      </div>
+    </section>
+
+    <!-- Disk & Laptop Battery Card -->
+    <section class="glass-card metric-card" data-inspect="pc">
+      <div class="card-head">
+        <span class="card-title"><span class="dot dot-disk"></span> <span data-i18n="cardDisk">დისკი და კვება</span></span>
+        <span class="mono disk-io" id="valDiskIo">R 0 · W 0</span>
+      </div>
+      <div class="drives-list" id="drivesList"></div>
+      <div class="battery-row hidden" id="batteryRow">
+        <span id="valBatteryLabel">🔋 —</span>
+        <strong class="mono" id="valBatteryPct">—%</strong>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Right Floating Glass Dock: Interactive Inspector + 4-Tab Intelligence Hub -->
+  <aside class="hud-dock hud-right" id="rightDock">
+    <!-- Dynamic Beginner Inspector + Native Process Actions -->
+    <section class="glass-card inspector-card hidden" id="inspectorCard">
+      <div class="inspector-head">
+        <div class="inspector-title-wrap">
+          <span class="inspector-dot" id="inspDot"></span>
+          <div class="min-w-0">
+            <h3 id="inspTitle">—</h3>
+            <span class="inspector-sub" id="inspSub">—</span>
+          </div>
+        </div>
+        <button class="close-btn" id="btnCloseInspector">×</button>
+      </div>
+      <p class="inspector-desc" id="inspDesc"></p>
+      <div class="inspector-grid" id="inspGrid"></div>
+      <div class="inspector-actions hidden" id="inspActions"></div>
+      <div class="inspector-links-wrap" id="inspLinksWrap">
+        <div class="sub-head" data-i18n="inspConnections">აქტიური ქსელური კავშირები</div>
+        <div class="inspector-links" id="inspLinks"></div>
+      </div>
+    </section>
+
+    <!-- Tabbed Live Story / Processes / Connections / Security Card -->
+    <section class="glass-card feed-card">
+      <div class="tabs-bar" id="rightTabs">
+        <button class="tab-btn active" data-tab="feed" data-i18n="tabFeed">რა ხდება</button>
+        <button class="tab-btn" data-tab="processes" data-i18n="tabProcs">პროცესები</button>
+        <button class="tab-btn" data-tab="connections" data-i18n="tabConns">კავშირები</button>
+        <button class="tab-btn" data-tab="security" data-i18n="tabSec">დაცვა</button>
+      </div>
+
+      <div class="tab-pane active" id="paneFeed">
+        <div class="beginner-tip">
+          <span class="tip-icon">✦</span>
+          <span data-i18n="beginnerTip">დაატრიალე 3D კომპიუტერი მაუსით, ან დააჭირე ნებისმიერ აპს მარტივი ახსნის სანახავად.</span>
+        </div>
+        <div class="feed-list" id="feedList"></div>
+      </div>
+
+      <div class="tab-pane" id="paneProcesses">
+        <div class="proc-list" id="procList"></div>
+      </div>
+
+      <div class="tab-pane" id="paneConnections">
+        <div class="conn-list" id="connList"></div>
+      </div>
+
+      <div class="tab-pane" id="paneSecurity">
+        <div class="sec-hero">
+          <div class="sec-score-ring">
+            <span class="mono sec-score-num" id="valSecScore">98</span>
+          </div>
+          <div class="sec-hero-meta">
+            <strong data-i18n="secScoreTitle">უსაფრთხოების ინდექსი</strong>
+            <div class="sec-counts">
+              <span class="sec-pill ok" id="valSecEnc">🔒 0</span>
+              <span class="sec-pill warn" id="valSecUnenc">⚠️ 0</span>
+            </div>
+          </div>
+        </div>
+        <div class="sec-alerts-list" id="secAlertsList"></div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Full Deep Analytics Glass Overlay (View 3) -->
+  <section class="analytics-overlay hidden" id="analyticsOverlay">
+    <div class="an-header">
+      <div>
+        <h2 data-i18n="anTitle">სისტემისა და ტრაფიკის დეტალური ანალიტიკა</h2>
+        <p data-i18n="anSub">რეალურ დროში ბირთვების დატვირთვა, სესიის GB სტატისტიკა და პროტოკოლები</p>
+      </div>
+      <div class="an-head-actions">
+        <button class="icon-pill" id="btnAutostart" data-i18n="autostartOff">ავტო-ჩართვა: გამორთ.</button>
+        <button class="close-btn big" id="btnCloseAnalytics">×</button>
+      </div>
+    </div>
+
+    <div class="an-grid">
+      <!-- Per-Core CPU Live Heatmap -->
+      <div class="glass-card an-card span-2">
+        <div class="card-head">
+          <span class="card-title" data-i18n="anCores">პროცესორის თითოეული ბირთვი (Live)</span>
+          <span class="mono" id="anCpuSummary">—</span>
+        </div>
+        <div class="cores-grid" id="anCoresGrid"></div>
+      </div>
+
+      <!-- Protocol Breakdown Donut -->
+      <div class="glass-card an-card">
+        <div class="card-head">
+          <span class="card-title" data-i18n="anProtocols">ტრაფიკის ტიპების განაწილება</span>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="protoDonut" width="170" height="170"></canvas>
+          <div class="donut-legend" id="protoLegend"></div>
+        </div>
+      </div>
+
+      <!-- Session GB Leaderboard -->
+      <div class="glass-card an-card span-2">
+        <div class="card-head">
+          <span class="card-title" data-i18n="anSessionTop">ამ სესიაში ყველაზე მეტი ტრაფიკის მომხმარებელი აპები</span>
+          <span class="mono" id="anSessionSum">—</span>
+        </div>
+        <div class="leaders-list" id="anLeadersList"></div>
+      </div>
+
+      <!-- Ping History & Hardware Matrix -->
+      <div class="glass-card an-card">
+        <div class="card-head">
+          <span class="card-title" data-i18n="anPingGraph">ინტერნეტის სტაბილურობა (Ping ms)</span>
+          <span class="mono" id="anPingSummary">— ms</span>
+        </div>
+        <canvas id="pingSparkline" class="spark-canvas" height="92"></canvas>
+        <div class="hw-matrix" id="anHwMatrix"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Floating Particle Legend -->
+  <footer class="hud-legend" id="hudLegend">
+    <div class="legend-item"><span class="p-dot p-in"></span><span data-i18n="legIn">შემომავალი</span></div>
+    <div class="legend-item"><span class="p-dot p-out"></span><span data-i18n="legOut">გამავალი</span></div>
+    <div class="legend-item"><span class="p-dot p-cpu"></span><span data-i18n="legCpu">CPU გამოთვლა</span></div>
+    <div class="legend-item"><span class="p-dot p-disk"></span><span data-i18n="legDisk">დისკის I/O</span></div>
+    <div class="legend-sep"></div>
+    <div class="legend-hint" data-i18n="legHint">მაუსით ბრუნვა · H — სუფთა ეკრანი · კლიკი — ინსპექტორი</div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

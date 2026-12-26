@@ -1,0 +1,21 @@
+# .NET Build Artifacts
+bin/
+obj/
+app/
+dist/
+publish/
+*.user
+*.suo
+*.cache
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.log
+
+# Keep intentional portable release archive inside releases/
+!releases/
+!releases/*.zip

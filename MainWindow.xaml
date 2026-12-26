@@ -1,0 +1,16 @@
+<Window x:Class="CorePulse.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="CorePulse — 3D System &amp; Traffic Visualizer"
+        Background="#040710"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        ResizeMode="CanResize"
+        ShowInTaskbar="True"
+        Loaded="MainWindow_Loaded"
+        Closing="MainWindow_Closing">
+    <Grid Background="#040710">
+        <wv2:WebView2 x:Name="WebView" DefaultBackgroundColor="#040710" />
+    </Grid>
+</Window>
